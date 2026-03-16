@@ -22,3 +22,27 @@ export const toggleAvailability = (data) => {
     payload: data,
   };
 };
+export const addReader = (data) => {
+  return {
+    type: 'READER_ADD',
+    payload: data,
+  };
+};
+export const removeReader = (data) => {
+  return {
+    type: 'READER_REMOVE',
+    payload: data,
+  };
+};
+export const lendBook = (data) => {
+  return {
+    type: 'BOOK_LEND_TO_READER',
+    payload: data,
+  };
+};
+export const returnBook = (data) => {
+  return {
+    type: 'BOOK_RETURN_FROM_READER',
+    payload: data,
+  };
+};

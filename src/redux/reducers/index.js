@@ -1,5 +1,6 @@
 const initialState = {
   books: [],
+  readers: [],
   lastUpdated: null,
 };
 
@@ -40,8 +41,59 @@ const bookReducer = (state = initialState, action) => {
         }),
         lastUpdated: new Date().toISOString(),
       };
+    case 'READER_ADD':
+      return {
+        ...state,
+        readers: [...state.readers, action.payload],
+      };
+    case 'READER_REMOVE':
+      return {
+        ...state,
+        readers: state.readers.filter((reader) => reader.id !== action.payload),
+      };
+    case 'BOOK_LEND_TO_READER':
+      return {
+        ...state,
+        readers: state.readers.map((reader) => {
+          if (reader.id === action.payload.readerId) {
+            reader.borrowedBooks.push(action.payload.bookId);
+          }
+          return reader;
+        }),
+        books: state.books.map((book) => {
+          if (book.id === action.payload.bookId) {
+            book.isAvailable = false;
+          }
+          return book;
+        }),
+      };
+    case 'BOOK_RETURN_FROM_READER':
+      return {
+        ...state,
+        readers: state.readers.map((reader) => {
+          if (reader.id === action.payload.readerId) {
+            reader.borrowedBooks = reader.borrowedBooks.filter(
+              (borr_book) => borr_book !== action.payload.bookId,
+            );
+          }
+          return reader;
+        }),
+        books: state.books.map((book) => {
+          if (book.id === action.payload.bookId) {
+            book.isAvailable = true;
+          }
+          return book;
+        }),
+      };
     default:
       return state;
   }
 };
 export default bookReducer;
+
+//   Принимает bookId и readerId
+// Условия:
+// Книга должна быть у этого читателя
+// При успехе:
+// У книги isAvailable становится true
+// bookId удаляется из borrowedBooks читателя
