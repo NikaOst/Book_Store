@@ -1,0 +1,10 @@
+.statisticsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+.statistics {
+  display: flex;
+  gap: 20px;
+}

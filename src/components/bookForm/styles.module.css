@@ -1,0 +1,17 @@
+.bookForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bookForm input {
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid black;
+}
+
+.bookForm input[type='submit'] {
+  width: 150px;
+  margin: 0 auto;
+  background: transparent;
+}

@@ -1,0 +1,26 @@
+.bookContainer {
+  border: 1px solid black;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.btnContainer button {
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid black;
+  width: 150px;
+  margin: 0 auto;
+  background: transparent;
+}
+.btnContainer {
+  display: flex;
+  gap: 1rem;
+}
+.errorMessage {
+  display: block;
+  color: red;
+  margin-top: 10px;
+}
