@@ -1,0 +1,29 @@
+.userContainer {
+  border: 1px solid black;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+ul div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+ul div button {
+  padding: 5px;
+}
+.errorMessage {
+  color: red;
+  margin-left: 10px;
+}

@@ -1,15 +1,15 @@
 import { connect } from 'react-redux';
 import { useState } from 'react';
-// import Reader from '../Reader';
+import styles from './styles.module.css';
 import { removeReader, returnBook } from '../../redux/actions';
 
 function ReaderList({ readers = [], books = [], dispatch }) {
-  const [errorMessage, setErrorMessage] = useState(false);
+  const [errorBookId, setErrorBookId] = useState(null);
 
   const handelDelete = (id, length) => {
     if (length === 0) {
       dispatch(removeReader(id));
-    } else setErrorMessage(true);
+    } else setErrorBookId(id);
   };
 
   const getTitleById = (bookId) => {
@@ -32,7 +32,7 @@ function ReaderList({ readers = [], books = [], dispatch }) {
     <div>
       {readers.map((reader) => {
         return (
-          <div key={reader.id}>
+          <div className={styles.userContainer} key={reader.id}>
             <h2>{reader.name}</h2>
             <span>{reader.email}</span>
             <ul>
@@ -47,7 +47,11 @@ function ReaderList({ readers = [], books = [], dispatch }) {
               <button onClick={() => handelDelete(reader.id, reader.borrowedBooks.length)}>
                 Delete user
               </button>
-              {errorMessage ? 'Нельзя удалить пользователя у которого есть книги' : ''}
+              <span className={styles.errorMessage}>
+                {errorBookId === reader.id
+                  ? 'Нельзя удалить пользователя у которого есть книги'
+                  : ''}
+              </span>
             </div>
           </div>
         );

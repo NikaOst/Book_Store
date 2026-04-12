@@ -1,15 +1,17 @@
 import { connect } from 'react-redux';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import BookItem from '../bookItem';
 import { removeBook, toggleAvailability } from '../../redux/actions';
+import styles from './styles.module.css';
 
 function BookList({ books = [], dispatch }) {
-  const [errorMessage, setErrorMessage] = useState(false);
-  const [editMode, setEditMode] = useState(false);
+  const [errorBookId, setErrorBookId] = useState(null);
+  const [editBookId, setEditBookId] = useState(null);
   const handelRemove = (id, isAvailable) => {
     if (isAvailable) {
+      setErrorBookId(null);
       dispatch(removeBook(id));
-    } else setErrorMessage(true);
+    } else setErrorBookId(id);
   };
 
   const handelAvailability = (id, isAvailable) => {
@@ -18,31 +20,38 @@ function BookList({ books = [], dispatch }) {
       isAvailable: isAvailable,
     };
     dispatch(toggleAvailability(bookData));
-    if (!isAvailable) setErrorMessage(false);
+    if (!isAvailable && errorBookId === id) setErrorBookId(null);
   };
 
   return (
     <div>
       {books.map((book) => {
         return (
-          <div key={book.id}>
-            <BookItem book={book} editMode={editMode} setEditMode={() => setEditMode()} />
+          <div className={styles.bookContainer} key={book.id}>
+            <BookItem
+              book={book}
+              editMode={editBookId === book.id}
+              setEditMode={setEditBookId}
+            />
             <div>
-              {!editMode && (
+              {editBookId !== book.id && (
                 <div>
-                  <button onClick={() => setEditMode(true)}>Edit</button>
-                  <button onClick={() => handelRemove(book.id, book.isAvailable)}>Remove</button>
-                  {errorMessage ? 'Нельзя удалить недоступный товар' : ''}
-                  <button onClick={() => handelAvailability(book.id, book.isAvailable)}>
-                    {book.isAvailable ? 'Set Not Available' : 'Set Available'}
-                  </button>
+                  <div className={styles.btnContainer}>
+                    <button onClick={() => setEditBookId(book.id)}>Edit</button>
+                    <button onClick={() => handelRemove(book.id, book.isAvailable)}>Remove</button>
+                    <button onClick={() => handelAvailability(book.id, book.isAvailable)}>
+                      {book.isAvailable ? 'Set Not Available' : 'Set Available'}
+                    </button>
+                  </div>
+                  <span className={styles.errorMessage}>
+                    {errorBookId === book.id ? 'Нельзя удалить недоступный товар' : ''}
+                  </span>
                 </div>
               )}
             </div>
           </div>
         );
       })}
-      {editMode && <button onClick={() => setEditMode(false)}>Back</button>}
     </div>
   );
 }
